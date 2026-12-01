@@ -6,6 +6,15 @@ Until 1.0 the public API may change between minor versions; every such change is
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-01
+
+### Changed
+
+- `RC3PO.Barcode` and `RC3PO.Barcode.SkiaSharp` follow the layout of Microsoft's own packages: builds for `net10.0`,
+  `net11.0` and `netstandard2.0`. The `net8.0` and `net9.0` builds are gone (both runtimes are out of support since
+  2026-11-10); apps on .NET 8 and 9 keep working through the `netstandard2.0` build, which brings in `System.Memory`
+  and has no trimming/AOT annotations. CI still tests .NET 8 and 9. The public API and behaviour are unchanged.
+
 ## [0.1.1] - 2026-12-01
 
 ### Changed
@@ -47,6 +56,7 @@ First release.
 - **Runtime support:** `netstandard2.0` and `net8.0` builds, tested on .NET 8, 9, 10, 11 and .NET Framework 4.7.2. The
   core and SkiaSharp packages are trimming and Native AOT compatible (`IsAotCompatible`).
 
-[Unreleased]: https://github.com/Renancp01/RC3PO.Barcode/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Renancp01/RC3PO.Barcode/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/Renancp01/RC3PO.Barcode/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Renancp01/RC3PO.Barcode/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Renancp01/RC3PO.Barcode/releases/tag/v0.1.0
