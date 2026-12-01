@@ -29,7 +29,7 @@ works with trimming and Native AOT.
 </p>
 
 <p align="center">
-  <img src="assets/pix-coffee.svg" width="742" alt="Pix QR code to buy the author a coffee">
+  <img src="assets/pix-coffee.svg" width="424" alt="Pix QR code to buy the author a coffee">
 </p>
 
 <p align="center">

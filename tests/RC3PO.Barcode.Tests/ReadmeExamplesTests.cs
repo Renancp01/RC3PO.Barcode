@@ -108,9 +108,9 @@ public class ReadmeExamplesTests
 
         Assert.Equal(Encoding.UTF8.GetBytes(svg), File.ReadAllBytes(file));
         Assert.Equal("034f960a-7c03-4b6d-93b1-c6acef18089e", PixPayload.Parse(pix.ToString()).Key);
-        // Read back at the size the README shows (14 px per module); ZXingDecoder repeats the read with zxing-cpp.
+        // Read back at the size the README shows (8 px per module); ZXingDecoder repeats the read with zxing-cpp.
         Assert.Equal(pix.ToString(),
-            ZXingDecoder.Decode(new QrCodeEncoder().Encode(pix.ToString()).Matrix, ZXing.BarcodeFormat.QR_CODE, scale: 14, quietZone: 4));
+            ZXingDecoder.Decode(new QrCodeEncoder().Encode(pix.ToString()).Matrix, ZXing.BarcodeFormat.QR_CODE, scale: 8, quietZone: 4));
         Assert.Contains(pix.ToString(), File.ReadAllText(Path.Combine(root, "README.md")));
     }
 
