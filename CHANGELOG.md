@@ -6,6 +6,14 @@ Until 1.0 the public API may change between minor versions; every such change is
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-01
+
+### Changed
+
+- `RC3PO.Barcode` and `RC3PO.Barcode.SkiaSharp` now include builds for `net9.0`, `net10.0` and `net11.0` next to
+  `net8.0` and `netstandard2.0`, so nuget.org lists every supported .NET version. The code, the public API and the
+  behaviour are the same; .NET 9 to 11 already ran the `net8.0` build before.
+
 ## [0.1.0] - 2026-12-01
 
 First release.
@@ -39,5 +47,6 @@ First release.
 - **Runtime support:** `netstandard2.0` and `net8.0` builds, tested on .NET 8, 9, 10, 11 and .NET Framework 4.7.2. The
   core and SkiaSharp packages are trimming and Native AOT compatible (`IsAotCompatible`).
 
-[Unreleased]: https://github.com/Renancp01/RC3PO.Barcode/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Renancp01/RC3PO.Barcode/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Renancp01/RC3PO.Barcode/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Renancp01/RC3PO.Barcode/releases/tag/v0.1.0
