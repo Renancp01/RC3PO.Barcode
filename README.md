@@ -50,8 +50,9 @@ dotnet add package RC3PO.Barcode
 | `RC3PO.Barcode.SkiaSharp` | JPEG or WebP, or PNG with anti-aliased TrueType text. Brings in SkiaSharp. |
 | `RC3PO.Barcode.McpServer` | Barcodes from AI agents (Claude Code, Cursor, VS Code). A .NET tool, see [MCP server](#mcp-server). |
 
-The libraries are built for .NET 8, 9, 10 and 11, and for .NET Standard 2.0 (.NET Framework 4.7.2 and later, Unity,
-Mono). CI runs the tests on each of them: .NET 8 to 11 on Linux and Windows, .NET Framework 4.7.2 on Windows.
+The libraries are built for .NET 10 and 11, and for .NET Standard 2.0, which also runs on .NET 8 and 9, .NET Framework
+4.7.2 and later, Unity and Mono. CI runs the tests on .NET 8, 9, 10 and 11 (Linux and Windows) and on .NET Framework
+4.7.2 (Windows).
 
 ## Quick start
 

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.0;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <TargetFrameworks>netstandard2.0;net10.0;net11.0</TargetFrameworks>
     <Description>Zero-dependency 1D and 2D barcode generation (QR Code, Data Matrix, PDF417, Aztec, EAN/UPC, Code 128, GS1-128 and more) with SVG, PNG, BMP, PDF, EPS, ZPL and ASCII rendering, plus Pix and boleto payloads.</Description>
     <!-- trimming and Native AOT analyzers; the attribute only exists from net8.0 on -->
     <IsAotCompatible Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">true</IsAotCompatible>

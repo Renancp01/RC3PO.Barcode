@@ -10,7 +10,7 @@
     <PackageTags>barcode;qrcode;datamatrix;pdf417;aztec;ean13;code128;gs1;pix;boleto;svg;pdf;zpl</PackageTags>
     <!-- nuget.org breaks relative links and images, so the package gets a short readme with absolute links. -->
     <PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(IsPackable)' != 'false'">
