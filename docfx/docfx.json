@@ -56,7 +56,8 @@
       {
         "src": "..",
         "files": [
-          "tests/RC3PO.Barcode.Tests/Golden/*"
+          "tests/RC3PO.Barcode.Tests/Golden/*",
+          "assets/pix-coffee.svg"
         ]
       },
       {
