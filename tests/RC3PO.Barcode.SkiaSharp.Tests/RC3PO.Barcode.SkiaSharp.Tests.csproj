@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- every supported runtime; the library itself ships netstandard2.0;net8.0 -->
+    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <!-- .NET Framework exercises the netstandard2.0 build; it only runs on Windows -->
+    <TargetFrameworks Condition="'$(OS)' == 'Windows_NT'">$(TargetFrameworks);net472</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <PackageReference Include="ZXing.Net" Version="0.16.11" />
+    <!-- SkiaSharp ships only Windows and macOS natives; the library leaves the Linux choice to the app -->
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.158.0" />
+  </ItemGroup>
+
+  <!-- SkiaSharp excludes this package's build targets, which copy x86/x64/arm64 libSkiaSharp.dll for .NET Framework -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="4.158.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\RC3PO.Barcode.SkiaSharp\RC3PO.Barcode.SkiaSharp.csproj" />
+  </ItemGroup>
+
+</Project>

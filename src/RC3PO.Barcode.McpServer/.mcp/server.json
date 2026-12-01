@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.Renancp01/RC3PO.Barcode",
+  "title": "RC3PO.Barcode",
+  "description": "Generate and validate 1D and 2D barcodes (EAN, Code 128, QR Code, Data Matrix, PDF417, Aztec) and Pix QR codes.",
+  "version": "$version$",
+  "websiteUrl": "https://renancp01.github.io/RC3PO.Barcode/",
+  "packages": [
+    {
+      "registryType": "nuget",
+      "registryBaseUrl": "https://api.nuget.org",
+      "identifier": "RC3PO.Barcode.McpServer",
+      "version": "$version$",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [],
+      "environmentVariables": []
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/Renancp01/RC3PO.Barcode",
+    "source": "github"
+  }
+}

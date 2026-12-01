@@ -1,0 +1,592 @@
+﻿@using System.Globalization
+@using System.Text
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.JSInterop
+@using RC3PO.Barcode.Abstractions
+@using RC3PO.Barcode.Core
+@using RC3PO.Barcode.Encoders.OneDimensional
+@using RC3PO.Barcode.Encoders.TwoDimensional
+@using RC3PO.Barcode.Exceptions
+@using RC3PO.Barcode.Payloads
+@inject IJSRuntime JS
+
+<main>
+    <h1>RC3PO.Barcode</h1>
+
+    <nav class="tabs">
+        @foreach (var m in Enum.GetValues<Mode>())
+        {
+            <button class="@(mode == m ? "active" : "")" @onclick="() => SetMode(m)">@ModeLabel(m)</button>
+        }
+    </nav>
+
+    <div class="layout">
+        <section class="panel">
+            @switch (mode)
+            {
+                case Mode.Barcode:
+                    <label>
+                        Symbology
+                        <select value="@type" @onchange="OnTypeChanged">
+                            @foreach (var t in Enum.GetValues<BarcodeType>())
+                            {
+                                <option value="@t">@t</option>
+                            }
+                        </select>
+                    </label>
+                    <label>
+                        @(binary ? "Content (hex bytes, spaces allowed)" : "Content")
+                        <input @bind="content" @bind:event="oninput" @bind:after="Update" />
+                    </label>
+                    @if (TakesBinary(type))
+                    {
+                        <label class="inline"><input type="checkbox" @bind="binary" @bind:after="OnBinaryToggled" /> Binary content (raw bytes, no text conversion)</label>
+                    }
+                    break;
+                case Mode.Pix:
+                    <label>Pix key <input @bind="pixKey" @bind:event="oninput" @bind:after="Update" /></label>
+                    <label>Merchant name <input @bind="pixName" @bind:event="oninput" @bind:after="Update" /></label>
+                    <label>City <input @bind="pixCity" @bind:event="oninput" @bind:after="Update" /></label>
+                    <label>Amount (BRL, optional) <input type="number" step="0.01" min="0" @bind="pixAmount" @bind:event="oninput" @bind:after="Update" /></label>
+                    break;
+                case Mode.Boleto:
+                    <label>Digitable line or 44-digit barcode <input @bind="boletoInput" @bind:event="oninput" @bind:after="Update" /></label>
+                    break;
+                case Mode.Wifi:
+                    <label>Network name (SSID) <input @bind="wifiSsid" @bind:event="oninput" @bind:after="Update" /></label>
+                    <label>
+                        Security
+                        <select @bind="wifiAuth" @bind:after="Update">
+                            @foreach (var a in Enum.GetValues<WifiAuthentication>())
+                            {
+                                <option value="@a">@a</option>
+                            }
+                        </select>
+                    </label>
+                    <label>Password <input @bind="wifiPassword" @bind:event="oninput" @bind:after="Update" /></label>
+                    <label class="inline"><input type="checkbox" @bind="wifiHidden" @bind:after="Update" /> Hidden network</label>
+                    break;
+                case Mode.VCard:
+                    <label>First name <input @bind="card.FirstName" @bind:event="oninput" @bind:after="Update" /></label>
+                    <label>Last name <input @bind="card.LastName" @bind:event="oninput" @bind:after="Update" /></label>
+                    <label>Organization <input @bind="card.Organization" @bind:event="oninput" @bind:after="Update" /></label>
+                    <label>Phone <input @bind="card.Phone" @bind:event="oninput" @bind:after="Update" /></label>
+                    <label>E-mail <input @bind="card.Email" @bind:event="oninput" @bind:after="Update" /></label>
+                    <label>Website <input @bind="card.Url" @bind:event="oninput" @bind:after="Update" /></label>
+                    break;
+            }
+
+            <fieldset>
+                <legend>Options</legend>
+                <label>Scale <input type="number" step="0.5" min="0.5" @bind="scale" @bind:event="oninput" @bind:after="Update" /></label>
+                <label>Bar height (modules, 1D) <input type="number" min="1" @bind="barHeight" @bind:event="oninput" @bind:after="Update" /></label>
+                <label>Quiet zone (modules, blank = symbology default) <input type="number" min="0" @bind="quietZone" @bind:event="oninput" @bind:after="Update" /></label>
+                <label>Margin (modules, outside quiet zone and text) <input type="number" min="0" @bind="margin" @bind:event="oninput" @bind:after="Update" /></label>
+                <label>
+                    Rotation (clockwise, text included)
+                    <select @bind="rotation" @bind:after="Update">
+                        @foreach (var r in Enum.GetValues<BarcodeRotation>())
+                        {
+                            <option value="@r">@((int)r)°</option>
+                        }
+                    </select>
+                </label>
+                <label class="inline"><input type="checkbox" @bind="showText" @bind:after="Update" /> Show text</label>
+                <label>
+                    Font (SVG preview; PDF/EPS use Courier, Helvetica or Times; PNG/BMP/ZPL keep their built-in font)
+                    <select @bind="fontFamily" @bind:after="Update">
+                        @foreach (var family in FontFamilies)
+                        {
+                            <option value="@family">@family</option>
+                        }
+                    </select>
+                </label>
+                <div class="colors">
+                    <label>Foreground <input type="color" @bind="foreground" @bind:event="oninput" @bind:after="Update" /></label>
+                    <label>Background <input type="color" @bind="background" @bind:event="oninput" @bind:after="Update" /></label>
+                </div>
+            </fieldset>
+
+            @switch (EffectiveType)
+            {
+                case BarcodeType.QrCode:
+                    <fieldset>
+                        <legend>QR Code</legend>
+                        <label>
+                            Error correction
+                            <select @bind="level" @bind:after="OnLevelChanged">
+                                @foreach (var l in Enum.GetValues<QrErrorCorrectionLevel>())
+                                {
+                                    <option value="@l">@l</option>
+                                }
+                            </select>
+                        </label>
+                        <label class="inline"><input type="checkbox" @bind="useLogo" @bind:after="OnLogoToggled" /> Logo</label>
+                        @if (useLogo)
+                        {
+                            <label>
+                                Logo size: @logoSize.ToString("0.00", CultureInfo.InvariantCulture) of the width (max @MaxLogoSize.ToString("0.00", CultureInfo.InvariantCulture) at @level)
+                                <input type="range" min="0.05" max="@MaxLogoSize.ToString(CultureInfo.InvariantCulture)" step="0.01"
+                                       @bind="logoSize" @bind:event="oninput" @bind:after="Update" />
+                            </label>
+                            <label>
+                                Image (PNG, JPEG, GIF, WebP or SVG; blank = sample logo)
+                                <InputFile accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" OnChange="OnLogoSelected" />
+                            </label>
+                            @if (logoName is not null)
+                            {
+                                <button @onclick="ResetLogo">Use sample logo instead of @logoName</button>
+                            }
+                        }
+                    </fieldset>
+                    break;
+                case BarcodeType.DataMatrix:
+                    <fieldset>
+                        <legend>Data Matrix</legend>
+                        <label>
+                            Shape
+                            <select @bind="dmShape" @bind:after="Update">
+                                @foreach (var s in Enum.GetValues<DataMatrixShape>())
+                                {
+                                    <option value="@s">@s</option>
+                                }
+                            </select>
+                        </label>
+                        <label class="inline"><input type="checkbox" @bind="dmGs1" @bind:after="Update" /> GS1 (FNC1; separate variable fields with GS, typed here as ␝ or \x1D)</label>
+                    </fieldset>
+                    break;
+                case BarcodeType.Pdf417:
+                    <fieldset>
+                        <legend>PDF417</legend>
+                        <label>Error correction level (0–8, blank = automatic) <input type="number" min="0" max="8" @bind="pdfLevel" @bind:event="oninput" @bind:after="Update" /></label>
+                        <label>Data columns (1–30, blank = automatic) <input type="number" min="1" max="30" @bind="pdfColumns" @bind:event="oninput" @bind:after="Update" /></label>
+                        <label class="inline"><input type="checkbox" @bind="pdfCompact" @bind:after="Update" /> Compact (truncated) PDF417</label>
+                    </fieldset>
+                    break;
+                case BarcodeType.Aztec:
+                    <fieldset>
+                        <legend>Aztec</legend>
+                        <label>Error correction (% of the symbol, 5–95) <input type="number" min="5" max="95" @bind="aztecPercent" @bind:event="oninput" @bind:after="Update" /></label>
+                    </fieldset>
+                    break;
+                case BarcodeType.Code39:
+                    <fieldset>
+                        <legend>Code 39</legend>
+                        <label class="inline"><input type="checkbox" @bind="code39Extended" @bind:after="Update" /> Full ASCII (lowercase and symbols)</label>
+                        <label class="inline"><input type="checkbox" @bind="code39Check" @bind:after="Update" /> Mod 43 check digit</label>
+                    </fieldset>
+                    break;
+                case BarcodeType.Interleaved2Of5:
+                    <fieldset>
+                        <legend>Interleaved 2 of 5</legend>
+                        <label class="inline"><input type="checkbox" @bind="itfCheck" @bind:after="Update" /> Check digit</label>
+                        <label>
+                            Wide-to-narrow ratio
+                            <select @bind="itfWide" @bind:after="Update">
+                                <option value="3">3 : 1</option>
+                                <option value="2">2 : 1</option>
+                            </select>
+                        </label>
+                    </fieldset>
+                    break;
+                case BarcodeType.Codabar:
+                    <fieldset>
+                        <legend>Codabar</legend>
+                        <div class="colors">
+                            <label>Start <select @bind="codabarStart" @bind:after="Update">@foreach (var c in new[] { "A", "B", "C", "D" }) { <option value="@c">@c</option> }</select></label>
+                            <label>Stop <select @bind="codabarStop" @bind:after="Update">@foreach (var c in new[] { "A", "B", "C", "D" }) { <option value="@c">@c</option> }</select></label>
+                        </div>
+                    </fieldset>
+                    break;
+            }
+        </section>
+
+        <section class="panel preview">
+            @if (error is not null)
+            {
+                <p class="error" role="alert">@error</p>
+            }
+            else
+            {
+                @* Safe to inject raw: SvgRenderer only emits numbers and colors it formats itself, XML-escapes the human-readable text,
+                   and embeds the logo as a base64 data URI in <image>, where browsers never run scripts of an SVG logo. *@
+                <div class="svg">@((MarkupString)svg)</div>
+
+                <div class="downloads">
+                    <button @onclick='() => Download("svg", "image/svg+xml", b => Encoding.UTF8.GetBytes(b.ToSvg()))'>SVG</button>
+                    <button disabled="@LogoActive" title="@NoLogoHint" @onclick='() => Download("png", "image/png", b => b.ToPng())'>PNG</button>
+                    <button disabled="@LogoActive" title="@NoLogoHint" @onclick='() => Download("bmp", "image/bmp", b => b.ToBmp())'>BMP</button>
+                    <button disabled="@LogoActive" title="@NoLogoHint" @onclick='() => Download("pdf", "application/pdf", b => b.ToPdf())'>PDF</button>
+                    <button disabled="@LogoActive" title="@NoLogoHint" @onclick='() => Download("eps", "application/postscript", b => Encoding.ASCII.GetBytes(b.ToEps()))'>EPS</button>
+                    <button disabled="@LogoActive" title="@NoLogoHint" @onclick='() => Download("zpl", "text/plain", b => Encoding.ASCII.GetBytes(b.ToZpl()))'>ZPL</button>
+                    <button disabled="@LogoActive" title="@NoLogoHint" @onclick='() => Download("txt", "text/plain", b => Encoding.UTF8.GetBytes(b.ToAscii()))'>ASCII</button>
+                </div>
+                @if (LogoActive)
+                {
+                    <p class="hint">With a logo, download the SVG (PNG/JPEG/WebP with logos come from the RC3PO.Barcode.SkiaSharp package).</p>
+                }
+
+                @if (details is not null)
+                {
+                    <dl class="details">
+                        @foreach (var (key, value) in details)
+                        {
+                            <dt>@key</dt>
+                            <dd>@value</dd>
+                        }
+                    </dl>
+                }
+
+                @if (payload is not null)
+                {
+                    <label>
+                        @PayloadLabel
+                        <textarea readonly rows="4">@payload</textarea>
+                    </label>
+                    <button @onclick="CopyPayload">@(copied ? "Copied" : "Copy")</button>
+                }
+            }
+        </section>
+    </div>
+</main>
+
+@code {
+    private enum Mode { Barcode, Pix, Boleto, Wifi, VCard }
+
+    private static readonly Dictionary<BarcodeType, string> Samples = new()
+    {
+        [BarcodeType.Ean13] = "590123412345",
+        [BarcodeType.Ean8] = "9638507",
+        [BarcodeType.UpcA] = "03600029145",
+        [BarcodeType.UpcE] = "0425261",
+        [BarcodeType.Code128] = "Hello 128",
+        [BarcodeType.Gs1128] = "(01)09501101530003",
+        [BarcodeType.Code39] = "CODE39",
+        [BarcodeType.Code93] = "TEST93",
+        [BarcodeType.Codabar] = "40156",
+        [BarcodeType.Interleaved2Of5] = "123456",
+        [BarcodeType.Itf14] = "1001234500001",
+        [BarcodeType.QrCode] = "https://github.com",
+        [BarcodeType.DataMatrix] = "RC3PO.Barcode",
+        [BarcodeType.Pdf417] = "RC3PO.Barcode PDF417 1234567890123",
+        [BarcodeType.Aztec] = "RC3PO.Barcode Aztec",
+    };
+
+    private const string SampleHex = "01 9F 00 FF 42 C3 A9 7E";
+
+    private Mode mode;
+    private BarcodeType type = BarcodeType.Ean13;
+    private string content = Samples[BarcodeType.Ean13];
+    private bool binary;
+
+    private string pixKey = "contact@example.com";
+    private string pixName = "Example Store";
+    private string pixCity = "Sao Paulo";
+    private decimal? pixAmount = 10.50m;
+
+    // Published Banco do Brasil example; every check digit is valid.
+    private string boletoInput = "00190.50095 40144.816069 06809.350314 3 37370000000100";
+
+    private string wifiSsid = "Office Guest";
+    private string wifiPassword = "s3cret-pass";
+    private WifiAuthentication wifiAuth = WifiAuthentication.Wpa;
+    private bool wifiHidden;
+
+    private readonly VCardPayload card = new()
+    {
+        FirstName = "Ada",
+        LastName = "Lovelace",
+        Organization = "Analytical Engines",
+        Phone = "+55 11 99999-0000",
+        Email = "ada@example.com",
+        Url = "https://example.com",
+    };
+
+    private string? payload;
+    private List<(string Key, string Value)>? details;
+    private bool copied;
+
+    private double scale = 2;
+    private double barHeight = 50;
+    private int? quietZone;
+    private int margin;
+    private BarcodeRotation rotation = BarcodeRotation.None;
+    private bool showText = true;
+    private string fontFamily = "monospace";
+
+    private static readonly string[] FontFamilies = ["monospace", "sans-serif", "serif", "Arial", "Courier New", "Georgia", "Verdana"];
+    private string foreground = "#000000";
+    private string background = "#ffffff";
+
+    // Sample logo: a plain SVG so the demo ships no binary asset.
+    private static readonly byte[] SampleLogo = Encoding.UTF8.GetBytes(
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\">" +
+        "<rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#1b6ec2\"/>" +
+        "<circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"#fff\"/>" +
+        "<circle cx=\"50\" cy=\"50\" r=\"17\" fill=\"#f2a900\"/></svg>");
+
+    private const long MaxLogoBytes = 1024 * 1024;
+
+    private QrErrorCorrectionLevel level = QrErrorCorrectionLevel.M;
+    private bool useLogo;
+    private double logoSize = 0.25;
+    private byte[]? logoImage;
+    private string? logoName;
+
+    private DataMatrixShape dmShape = DataMatrixShape.Square;
+    private bool dmGs1;
+    private int? pdfLevel;
+    private int? pdfColumns;
+    private bool pdfCompact;
+    private int aztecPercent = 23;
+    private bool code39Extended;
+    private bool code39Check;
+    private bool itfCheck;
+    private int itfWide = 3;
+    private string codabarStart = "A";
+    private string codabarStop = "B";
+
+    private BarcodeType EffectiveType => mode switch
+    {
+        Mode.Barcode => type,
+        Mode.Boleto => BarcodeType.Interleaved2Of5,
+        _ => BarcodeType.QrCode,
+    };
+
+    private bool LogoActive => EffectiveType == BarcodeType.QrCode && useLogo && builder is not null;
+    private string? NoLogoHint => LogoActive ? "This format cannot draw a logo" : null;
+    private double MaxLogoSize => new QrCodeEncoder(level).Encode("x").MaxLogoSize;
+
+    private string PayloadLabel => mode switch
+    {
+        Mode.Pix => "Pix copy-paste",
+        Mode.Boleto => "Barcode (44 digits)",
+        Mode.Wifi => "Wi-Fi payload",
+        Mode.VCard => "vCard",
+        _ => "Payload",
+    };
+
+    private BarcodeBuilder? builder;
+    private string svg = "";
+    private string? error;
+
+    protected override void OnInitialized() => Update();
+
+    private static string ModeLabel(Mode m) => m switch { Mode.Wifi => "Wi-Fi", Mode.VCard => "vCard", _ => m.ToString() };
+
+    private static bool TakesBinary(BarcodeType t) => t is BarcodeType.QrCode or BarcodeType.DataMatrix or BarcodeType.Pdf417 or BarcodeType.Aztec;
+
+    private void SetMode(Mode m)
+    {
+        mode = m;
+        Update();
+    }
+
+    private void OnTypeChanged(ChangeEventArgs e)
+    {
+        type = Enum.Parse<BarcodeType>((string)e.Value!);
+        binary = false;
+        content = Samples[type];
+        Update();
+    }
+
+    private void OnBinaryToggled()
+    {
+        content = binary ? SampleHex : Samples[type];
+        Update();
+    }
+
+    private void Update()
+    {
+        copied = false;
+        payload = null;
+        details = null;
+        try
+        {
+            var encoder = Encoder();
+            builder = mode switch
+            {
+                Mode.Barcode when binary => BarcodeBuilder.Create(ParseHex(content), (IBinaryBarcodeEncoder)encoder),
+                Mode.Barcode => BarcodeBuilder.Create(TypedContent(), encoder),
+                _ => BarcodeBuilder.Create(PayloadText(), encoder),
+            };
+
+            builder
+                .WithScale(scale)
+                .WithBarHeight(barHeight)
+                .WithText(showText)
+                .WithMargin(margin)
+                .WithRotation(rotation)
+                .WithFontFamily(fontFamily)
+                .WithColors(ParseColor(foreground), ParseColor(background));
+            if (quietZone is int modules) builder.WithQuietZone(modules);
+            if (LogoActive) builder.WithLogo(logoImage ?? SampleLogo, Math.Min(logoSize, MaxLogoSize));
+            svg = builder.ToSvg();
+            error = null;
+        }
+        catch (InvalidBarcodeException ex)
+        {
+            builder = null;
+            error = ex.Message;
+        }
+        catch (FormatException ex)
+        {
+            builder = null;
+            error = ex.Message;
+        }
+        // Logo too large for the level, or an image that is not PNG/JPEG/GIF/WebP/SVG.
+        catch (Exception ex) when (ex is InvalidOperationException or ArgumentException and not ArgumentOutOfRangeException)
+        {
+            builder = null;
+            error = ex.Message;
+        }
+        // Options reject e.g. scale 0; WASM strips BCL resource strings, so its full Message reads as raw keys.
+        catch (ArgumentOutOfRangeException ex)
+        {
+            builder = null;
+            error = $"{ex.ParamName} is out of range.";
+        }
+    }
+
+    // The configured encoder for the current symbology, so every option on the page reaches the library.
+    private IBarcodeEncoder Encoder() => EffectiveType switch
+    {
+        BarcodeType.QrCode => new QrCodeEncoder(level),
+        BarcodeType.DataMatrix => new DataMatrixEncoder(dmShape, dmGs1),
+        BarcodeType.Pdf417 => new Pdf417Encoder(pdfLevel, pdfColumns, compact: pdfCompact),
+        BarcodeType.Aztec => new AztecEncoder(aztecPercent),
+        BarcodeType.Code39 => new Code39Encoder(code39Extended, code39Check),
+        BarcodeType.Interleaved2Of5 when mode == Mode.Boleto => new Interleaved2Of5Encoder(),
+        BarcodeType.Interleaved2Of5 => new Interleaved2Of5Encoder(itfCheck, itfWide),
+        BarcodeType.Codabar => new CodabarEncoder(codabarStart[0], codabarStop[0]),
+        var t => EncoderFor(t),
+    };
+
+    private static IBarcodeEncoder EncoderFor(BarcodeType t) => t switch
+    {
+        BarcodeType.Ean13 => new Ean13Encoder(),
+        BarcodeType.Ean8 => new Ean8Encoder(),
+        BarcodeType.UpcA => new UpcAEncoder(),
+        BarcodeType.UpcE => new UpcEEncoder(),
+        BarcodeType.Code128 => new Code128Encoder(),
+        BarcodeType.Gs1128 => new Gs1128Encoder(),
+        BarcodeType.Code93 => new Code93Encoder(),
+        BarcodeType.Itf14 => new Itf14Encoder(),
+        _ => throw new ArgumentOutOfRangeException(nameof(t)),
+    };
+
+    // Builds the payload string for the payload tabs and fills the text and detail panels.
+    private string PayloadText()
+    {
+        switch (mode)
+        {
+            case Mode.Pix:
+                payload = PixPayload.Static(pixKey, pixName, pixCity, pixAmount).ToString();
+                return payload;
+            case Mode.Boleto:
+                var digits = boletoInput.Count(char.IsDigit);
+                var boleto = digits == 44 ? BoletoPayload.FromBarcode(boletoInput) : BoletoPayload.FromDigitableLine(boletoInput);
+                details =
+                [
+                    ("Type", boleto.IsCollection ? "Collection (arrecadação)" : "Bank boleto"),
+                    ("Bank", boleto.BankCode ?? "—"),
+                    ("Amount", boleto.Amount is { } amount ? Brl(amount) : "—"),
+                    ("Due date", boleto.DueDate?.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture) ?? "—"),
+                    ("Digitable line", boleto.DigitableLine),
+                ];
+                payload = boleto.Barcode;
+                return boleto.Barcode;
+            case Mode.Wifi:
+                payload = new WifiPayload(wifiSsid, wifiPassword, wifiAuth, wifiHidden).ToString();
+                return payload;
+            default:
+                payload = card.ToString();
+                return payload;
+        }
+    }
+
+    // GS1 Data Matrix separates variable-length fields with GS (U+001D), which a text box cannot type directly.
+    private string TypedContent() => type == BarcodeType.DataMatrix && dmGs1
+        ? content.Replace("␝", "\u001D").Replace("\\x1D", "\u001D")
+        : content;
+
+    // WebAssembly runs without culture data (invariant globalization), so pt-BR currency is formatted by hand.
+    private static string Brl(decimal amount) =>
+        "R$ " + amount.ToString("#,0.00", CultureInfo.InvariantCulture).Replace(',', '_').Replace('.', ',').Replace('_', '.');
+
+    private static byte[] ParseHex(string hex)
+    {
+        var digits = new StringBuilder(hex.Length);
+        foreach (var c in hex)
+        {
+            if (char.IsWhiteSpace(c) || c is '-' or ':') continue;
+            if (!Uri.IsHexDigit(c)) throw new FormatException($"'{c}' is not a hex digit.");
+            digits.Append(c);
+        }
+
+        if (digits.Length % 2 != 0) throw new FormatException("Hex content needs an even number of digits (two per byte).");
+        return Convert.FromHexString(digits.ToString());
+    }
+
+    private void OnLevelChanged()
+    {
+        logoSize = Math.Min(logoSize, MaxLogoSize);
+        Update();
+    }
+
+    private void OnLogoToggled()
+    {
+        // H recovers the most modules, so it allows the largest logo.
+        if (useLogo) level = QrErrorCorrectionLevel.H;
+        OnLevelChanged();
+    }
+
+    private async Task OnLogoSelected(InputFileChangeEventArgs e)
+    {
+        if (e.File.Size > MaxLogoBytes)
+        {
+            error = $"Logo must be at most {MaxLogoBytes / 1024} KB.";
+            return;
+        }
+
+        using var stream = new MemoryStream();
+        await e.File.OpenReadStream(MaxLogoBytes).CopyToAsync(stream);
+        logoImage = stream.ToArray();
+        logoName = e.File.Name;
+        Update();
+    }
+
+    private void ResetLogo()
+    {
+        logoImage = null;
+        logoName = null;
+        Update();
+    }
+
+    private async Task Download(string extension, string mimeType, Func<BarcodeBuilder, byte[]> render)
+    {
+        if (builder is null) return;
+        var name = (mode == Mode.Barcode ? type.ToString() : mode.ToString()).ToLowerInvariant() + "." + extension;
+        await JS.InvokeVoidAsync("downloadFile", name, mimeType, render(builder));
+    }
+
+    private async Task CopyPayload()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", payload);
+            copied = true;
+        }
+        catch (JSException)
+        {
+            // Clipboard API needs a secure context (https or localhost); the textarea is still selectable.
+        }
+    }
+
+    // <input type="color"> always yields "#rrggbb".
+    private static BarcodeColor ParseColor(string hex) => new(
+        byte.Parse(hex.AsSpan(1, 2), NumberStyles.HexNumber),
+        byte.Parse(hex.AsSpan(3, 2), NumberStyles.HexNumber),
+        byte.Parse(hex.AsSpan(5, 2), NumberStyles.HexNumber));
+}

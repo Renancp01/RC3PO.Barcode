@@ -1,0 +1,27 @@
+<Project>
+  <!-- Keep the repo-wide settings from the root file. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <!-- Metadata and build settings shared by the three packages in src/. -->
+  <PropertyGroup>
+    <PackageProjectUrl>https://renancp01.github.io/RC3PO.Barcode/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Renancp01/RC3PO.Barcode</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageIcon>icon.png</PackageIcon>
+    <Copyright>Copyright (c) Renan Carlos</Copyright>
+    <PackageReleaseNotes>https://github.com/Renancp01/RC3PO.Barcode/blob/main/CHANGELOG.md</PackageReleaseNotes>
+
+    <!-- XML docs ship with the package so IntelliSense shows them. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Symbols and SourceLink: debugging steps into the library source from GitHub. -->
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../assets/icon.png" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+</Project>

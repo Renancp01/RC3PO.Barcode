@@ -424,3 +424,23 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# JetBrains Rider
+.idea/
+
+# DocFX site (generated)
+docfx/_site/
+docfx/api/*.yml
+docfx/api/.manifest
+
+# macOS
+.DS_Store
+
+# Impeccable design tool (local state)
+.impeccable/
+.mcp.json
+
+# Maintainer notes and AI-tool context, kept local (not part of the project)
+docs-private/
+PRODUCT.md
+DESIGN.md

@@ -1,0 +1,8 @@
+- name: Getting started
+  href: ../README.md
+- name: Guide
+  href: ../docs/
+- name: API
+  href: api/
+- name: Demo
+  href: demo/index.md
