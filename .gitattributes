@@ -1,0 +1,2 @@
+# golden files are compared byte for byte; keep line endings as generated
+tests/RC3PO.Barcode.Tests/Golden/** -text

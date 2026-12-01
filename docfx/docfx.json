@@ -1,0 +1,87 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "../src",
+          "files": [
+            "RC3PO.Barcode/RC3PO.Barcode.csproj",
+            "RC3PO.Barcode.SkiaSharp/RC3PO.Barcode.SkiaSharp.csproj"
+          ]
+        }
+      ],
+      "properties": {
+        "TargetFramework": "net8.0"
+      },
+      "dest": "api",
+      "includePrivateMembers": false,
+      "disableGitFeatures": false
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "api/**.yml",
+          "api/index.md",
+          "index.md",
+          "toc.yml",
+          "demo/index.md"
+        ]
+      },
+      {
+        "src": "..",
+        "files": [
+          "README.md",
+          "CHANGELOG.md",
+          "THIRD-PARTY-NOTICES.md"
+        ]
+      },
+      {
+        "src": "../docs",
+        "files": [
+          "**.md",
+          "toc.yml"
+        ],
+        "dest": "docs"
+      }
+    ],
+    "resource": [
+      {
+        "files": [
+          "images/**"
+        ]
+      },
+      {
+        "src": "..",
+        "files": [
+          "tests/RC3PO.Barcode.Tests/Golden/*"
+        ]
+      },
+      {
+        "src": "../docs",
+        "files": [
+          "physical-test/*.pdf"
+        ],
+        "dest": "docs"
+      }
+    ],
+    "output": "_site",
+    "template": [
+      "default",
+      "modern",
+      "template"
+    ],
+    "globalMetadata": {
+      "_appName": "RC3PO.Barcode",
+      "_appTitle": "RC3PO.Barcode",
+      "_enableSearch": true,
+      "_disableContribution": true,
+      "pdf": false,
+      "_appLogoPath": "images/favicon.png",
+      "_appFaviconPath": "images/favicon.png",
+      "_appFooter": "RC3PO.Barcode is MIT licensed. <a href=\"https://github.com/Renancp01/RC3PO.Barcode\">Source on GitHub</a>."
+    }
+  }
+}

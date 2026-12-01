@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <Description>Zero-dependency 1D and 2D barcode generation (QR Code, Data Matrix, PDF417, Aztec, EAN/UPC, Code 128, GS1-128 and more) with SVG, PNG, BMP, PDF, EPS, ZPL and ASCII rendering, plus Pix and boleto payloads.</Description>
+    <!-- trimming and Native AOT analyzers; the attribute only exists from net8.0 on -->
+    <IsAotCompatible Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">true</IsAotCompatible>
+  </PropertyGroup>
+
+  <!-- the public API is listed in PublicAPI.*.txt: any change fails the build until the list is updated -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" PrivateAssets="all" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Memory" Version="4.6.3" />
+  </ItemGroup>
+
+</Project>

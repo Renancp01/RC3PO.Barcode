@@ -1,0 +1,73 @@
+name: Release
+
+# Pushing a tag like v1.2.3 builds, tests, packs and publishes every package with that version.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    # Trusted Publishing: nuget.org's policy names this repo, release.yml and this environment. Add required
+    # reviewers to the environment to gate publishing.
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC token, exchanged by NuGet/login for a short-lived API key
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+
+      - name: Version from tag
+        id: version
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Tag '$GITHUB_REF_NAME' is not v<semver>." >&2
+            exit 1
+          fi
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        run: dotnet build RC3PO.Barcode.slnx --configuration Release -p:Version=${{ steps.version.outputs.value }}
+
+      - name: Test
+        run: dotnet test RC3PO.Barcode.slnx --configuration Release --no-build
+
+      - name: Pack
+        run: >
+          dotnet pack RC3PO.Barcode.slnx --configuration Release --no-build --output artifacts
+          -p:Version=${{ steps.version.outputs.value }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: artifacts/*.nupkg
+
+      - name: NuGet login (Trusted Publishing)
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }} # nuget.org profile name, set as a variable on the nuget environment
+
+      # The .snupkg symbol packages next to each .nupkg are pushed with it.
+      - name: Publish to NuGet
+        run: >
+          dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
+          --source https://api.nuget.org/v3/index.json --skip-duplicate

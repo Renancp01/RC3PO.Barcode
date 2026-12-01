@@ -1,0 +1,9 @@
+#nullable enable
+RC3PO.Barcode.SkiaSharp.BarcodeBuilderExtensions
+RC3PO.Barcode.SkiaSharp.SkiaRenderer
+RC3PO.Barcode.SkiaSharp.SkiaRenderer.Render(RC3PO.Barcode.Core.BarcodeSymbol! symbol, RC3PO.Barcode.Core.BarcodeOptions! options) -> SkiaSharp.SKBitmap!
+RC3PO.Barcode.SkiaSharp.SkiaRenderer.SkiaRenderer(SkiaSharp.SKTypeface? typeface = null) -> void
+static RC3PO.Barcode.SkiaSharp.BarcodeBuilderExtensions.ToSkiaBitmap(this RC3PO.Barcode.Core.BarcodeBuilder! builder, SkiaSharp.SKTypeface? typeface = null) -> SkiaSharp.SKBitmap!
+static RC3PO.Barcode.SkiaSharp.BarcodeBuilderExtensions.ToSkiaJpeg(this RC3PO.Barcode.Core.BarcodeBuilder! builder, int quality = 90, SkiaSharp.SKTypeface? typeface = null) -> byte[]!
+static RC3PO.Barcode.SkiaSharp.BarcodeBuilderExtensions.ToSkiaPng(this RC3PO.Barcode.Core.BarcodeBuilder! builder, SkiaSharp.SKTypeface? typeface = null) -> byte[]!
+static RC3PO.Barcode.SkiaSharp.BarcodeBuilderExtensions.ToSkiaWebp(this RC3PO.Barcode.Core.BarcodeBuilder! builder, int quality = 90, SkiaSharp.SKTypeface? typeface = null) -> byte[]!

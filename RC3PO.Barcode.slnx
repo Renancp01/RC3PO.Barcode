@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/RC3PO.Barcode.Demo.Web/RC3PO.Barcode.Demo.Web.csproj" />
+    <Project Path="samples/RC3PO.Barcode.TestSheet/RC3PO.Barcode.TestSheet.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/RC3PO.Barcode.McpServer/RC3PO.Barcode.McpServer.csproj" />
+    <Project Path="src/RC3PO.Barcode.SkiaSharp/RC3PO.Barcode.SkiaSharp.csproj" />
+    <Project Path="src/RC3PO.Barcode/RC3PO.Barcode.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RC3PO.Barcode.Benchmarks/RC3PO.Barcode.Benchmarks.csproj" />
+    <Project Path="tests/RC3PO.Barcode.McpServer.Tests/RC3PO.Barcode.McpServer.Tests.csproj" />
+    <Project Path="tests/RC3PO.Barcode.SkiaSharp.Tests/RC3PO.Barcode.SkiaSharp.Tests.csproj" />
+    <Project Path="tests/RC3PO.Barcode.Tests/RC3PO.Barcode.Tests.csproj" />
+  </Folder>
+</Solution>

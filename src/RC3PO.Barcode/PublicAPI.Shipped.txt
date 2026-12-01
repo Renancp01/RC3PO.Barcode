@@ -1,0 +1,316 @@
+#nullable enable
+const RC3PO.Barcode.Core.BarcodeLayout.TextGap = 1 -> double
+const RC3PO.Barcode.Encoders.OneDimensional.CodabarEncoder.QuietZone = 10 -> int
+const RC3PO.Barcode.Encoders.OneDimensional.Code128Encoder.QuietZone = 10 -> int
+const RC3PO.Barcode.Encoders.OneDimensional.Code39Encoder.QuietZone = 10 -> int
+const RC3PO.Barcode.Encoders.OneDimensional.Code93Encoder.QuietZone = 10 -> int
+const RC3PO.Barcode.Encoders.OneDimensional.Ean13Encoder.QuietZone = 11 -> int
+const RC3PO.Barcode.Encoders.OneDimensional.Ean8Encoder.QuietZone = 7 -> int
+const RC3PO.Barcode.Encoders.OneDimensional.Gs1128Encoder.MaxDataLength = 48 -> int
+const RC3PO.Barcode.Encoders.OneDimensional.Gs1128Encoder.QuietZone = 10 -> int
+const RC3PO.Barcode.Encoders.OneDimensional.Interleaved2Of5Encoder.QuietZone = 10 -> int
+const RC3PO.Barcode.Encoders.OneDimensional.Itf14Encoder.QuietZone = 10 -> int
+const RC3PO.Barcode.Encoders.OneDimensional.UpcAEncoder.QuietZone = 9 -> int
+const RC3PO.Barcode.Encoders.OneDimensional.UpcEEncoder.QuietZone = 9 -> int
+const RC3PO.Barcode.Encoders.TwoDimensional.AztecEncoder.DefaultErrorCorrectionPercent = 23 -> int
+const RC3PO.Barcode.Encoders.TwoDimensional.AztecEncoder.QuietZone = 1 -> int
+const RC3PO.Barcode.Encoders.TwoDimensional.DataMatrixEncoder.QuietZone = 1 -> int
+const RC3PO.Barcode.Encoders.TwoDimensional.Pdf417Encoder.DefaultRowHeight = 3 -> int
+const RC3PO.Barcode.Encoders.TwoDimensional.Pdf417Encoder.MaxColumns = 30 -> int
+const RC3PO.Barcode.Encoders.TwoDimensional.Pdf417Encoder.MaxErrorCorrectionLevel = 8 -> int
+const RC3PO.Barcode.Encoders.TwoDimensional.Pdf417Encoder.MaxRowHeight = 10 -> int
+const RC3PO.Barcode.Encoders.TwoDimensional.Pdf417Encoder.QuietZone = 2 -> int
+const RC3PO.Barcode.Encoders.TwoDimensional.QrCodeEncoder.QuietZone = 4 -> int
+const RC3PO.Barcode.Payloads.BoletoPayload.DueDateWindowFutureDays = 5500 -> int
+const RC3PO.Barcode.Payloads.BoletoPayload.DueDateWindowPastDays = 3000 -> int
+override RC3PO.Barcode.Payloads.PixPayload.ToString() -> string!
+override RC3PO.Barcode.Payloads.VCardPayload.ToString() -> string!
+override RC3PO.Barcode.Payloads.WifiPayload.ToString() -> string!
+RC3PO.Barcode.Abstractions.IBarcodeEncoder
+RC3PO.Barcode.Abstractions.IBarcodeEncoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Abstractions.IBarcodeRenderer<TOutput>
+RC3PO.Barcode.Abstractions.IBarcodeRenderer<TOutput>.Render(RC3PO.Barcode.Core.BarcodeSymbol! symbol, RC3PO.Barcode.Core.BarcodeOptions! options) -> TOutput
+RC3PO.Barcode.Abstractions.IBinaryBarcodeEncoder
+RC3PO.Barcode.Abstractions.IBinaryBarcodeEncoder.Encode(System.ReadOnlySpan<byte> data) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Core.BarcodeBuilder
+RC3PO.Barcode.Core.BarcodeBuilder.Matrix.get -> RC3PO.Barcode.Core.BarcodeMatrix
+RC3PO.Barcode.Core.BarcodeBuilder.Render<TOutput>(RC3PO.Barcode.Abstractions.IBarcodeRenderer<TOutput>! renderer) -> TOutput
+RC3PO.Barcode.Core.BarcodeBuilder.Symbol.get -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Core.BarcodeBuilder.ToAscii() -> string!
+RC3PO.Barcode.Core.BarcodeBuilder.ToBmp() -> byte[]!
+RC3PO.Barcode.Core.BarcodeBuilder.ToEps() -> string!
+RC3PO.Barcode.Core.BarcodeBuilder.ToPdf() -> byte[]!
+RC3PO.Barcode.Core.BarcodeBuilder.ToPng() -> byte[]!
+RC3PO.Barcode.Core.BarcodeBuilder.ToSvg() -> string!
+RC3PO.Barcode.Core.BarcodeBuilder.ToZpl() -> string!
+RC3PO.Barcode.Core.BarcodeBuilder.WithBarHeight(double barHeight) -> RC3PO.Barcode.Core.BarcodeBuilder!
+RC3PO.Barcode.Core.BarcodeBuilder.WithColors(RC3PO.Barcode.Core.BarcodeColor foreground, RC3PO.Barcode.Core.BarcodeColor background) -> RC3PO.Barcode.Core.BarcodeBuilder!
+RC3PO.Barcode.Core.BarcodeBuilder.WithFontFamily(string! fontFamily) -> RC3PO.Barcode.Core.BarcodeBuilder!
+RC3PO.Barcode.Core.BarcodeBuilder.WithLogo(byte[]! image, double? size = null) -> RC3PO.Barcode.Core.BarcodeBuilder!
+RC3PO.Barcode.Core.BarcodeBuilder.WithMargin(int modules) -> RC3PO.Barcode.Core.BarcodeBuilder!
+RC3PO.Barcode.Core.BarcodeBuilder.WithQuietZone(int modules) -> RC3PO.Barcode.Core.BarcodeBuilder!
+RC3PO.Barcode.Core.BarcodeBuilder.WithRotation(RC3PO.Barcode.Core.BarcodeRotation rotation) -> RC3PO.Barcode.Core.BarcodeBuilder!
+RC3PO.Barcode.Core.BarcodeBuilder.WithScale(double scale) -> RC3PO.Barcode.Core.BarcodeBuilder!
+RC3PO.Barcode.Core.BarcodeBuilder.WithText(bool show) -> RC3PO.Barcode.Core.BarcodeBuilder!
+RC3PO.Barcode.Core.BarcodeColor
+RC3PO.Barcode.Core.BarcodeColor.A.get -> byte
+RC3PO.Barcode.Core.BarcodeColor.B.get -> byte
+RC3PO.Barcode.Core.BarcodeColor.BarcodeColor() -> void
+RC3PO.Barcode.Core.BarcodeColor.BarcodeColor(byte r, byte g, byte b, byte a = 255) -> void
+RC3PO.Barcode.Core.BarcodeColor.G.get -> byte
+RC3PO.Barcode.Core.BarcodeColor.R.get -> byte
+RC3PO.Barcode.Core.BarcodeLayout
+RC3PO.Barcode.Core.BarcodeLayout.Bars.get -> System.Collections.Generic.IReadOnlyList<RC3PO.Barcode.Core.LayoutBar>!
+RC3PO.Barcode.Core.BarcodeLayout.FontSize.get -> double
+RC3PO.Barcode.Core.BarcodeLayout.Height.get -> double
+RC3PO.Barcode.Core.BarcodeLayout.LogoArea.get -> RC3PO.Barcode.Core.LayoutBar?
+RC3PO.Barcode.Core.BarcodeLayout.Rotation.get -> RC3PO.Barcode.Core.BarcodeRotation
+RC3PO.Barcode.Core.BarcodeLayout.Texts.get -> System.Collections.Generic.IReadOnlyList<RC3PO.Barcode.Core.LayoutText>!
+RC3PO.Barcode.Core.BarcodeLayout.Width.get -> double
+RC3PO.Barcode.Core.BarcodeLogo
+RC3PO.Barcode.Core.BarcodeLogo.BarcodeLogo(byte[]! image, double size) -> void
+RC3PO.Barcode.Core.BarcodeLogo.Image.get -> System.ReadOnlyMemory<byte>
+RC3PO.Barcode.Core.BarcodeLogo.MediaType.get -> string!
+RC3PO.Barcode.Core.BarcodeLogo.Size.get -> double
+RC3PO.Barcode.Core.BarcodeMatrix
+RC3PO.Barcode.Core.BarcodeMatrix.BarcodeMatrix() -> void
+RC3PO.Barcode.Core.BarcodeMatrix.BarcodeMatrix(int width, int height, bool[]! modules) -> void
+RC3PO.Barcode.Core.BarcodeMatrix.Height.get -> int
+RC3PO.Barcode.Core.BarcodeMatrix.Row(int y) -> System.ReadOnlySpan<bool>
+RC3PO.Barcode.Core.BarcodeMatrix.this[int x, int y].get -> bool
+RC3PO.Barcode.Core.BarcodeMatrix.Width.get -> int
+RC3PO.Barcode.Core.BarcodeOptions
+RC3PO.Barcode.Core.BarcodeOptions.Background.get -> RC3PO.Barcode.Core.BarcodeColor
+RC3PO.Barcode.Core.BarcodeOptions.Background.set -> void
+RC3PO.Barcode.Core.BarcodeOptions.BarcodeOptions() -> void
+RC3PO.Barcode.Core.BarcodeOptions.BarHeight.get -> double
+RC3PO.Barcode.Core.BarcodeOptions.BarHeight.set -> void
+RC3PO.Barcode.Core.BarcodeOptions.FontFamily.get -> string!
+RC3PO.Barcode.Core.BarcodeOptions.FontFamily.set -> void
+RC3PO.Barcode.Core.BarcodeOptions.FontSize.get -> double
+RC3PO.Barcode.Core.BarcodeOptions.FontSize.set -> void
+RC3PO.Barcode.Core.BarcodeOptions.Foreground.get -> RC3PO.Barcode.Core.BarcodeColor
+RC3PO.Barcode.Core.BarcodeOptions.Foreground.set -> void
+RC3PO.Barcode.Core.BarcodeOptions.Logo.get -> RC3PO.Barcode.Core.BarcodeLogo?
+RC3PO.Barcode.Core.BarcodeOptions.Logo.set -> void
+RC3PO.Barcode.Core.BarcodeOptions.Margin.get -> int
+RC3PO.Barcode.Core.BarcodeOptions.Margin.set -> void
+RC3PO.Barcode.Core.BarcodeOptions.QuietZone.get -> int
+RC3PO.Barcode.Core.BarcodeOptions.QuietZone.set -> void
+RC3PO.Barcode.Core.BarcodeOptions.Rotation.get -> RC3PO.Barcode.Core.BarcodeRotation
+RC3PO.Barcode.Core.BarcodeOptions.Rotation.set -> void
+RC3PO.Barcode.Core.BarcodeOptions.Scale.get -> double
+RC3PO.Barcode.Core.BarcodeOptions.Scale.set -> void
+RC3PO.Barcode.Core.BarcodeOptions.ShowText.get -> bool
+RC3PO.Barcode.Core.BarcodeOptions.ShowText.set -> void
+RC3PO.Barcode.Core.BarcodeRotation
+RC3PO.Barcode.Core.BarcodeRotation.Clockwise270 = 270 -> RC3PO.Barcode.Core.BarcodeRotation
+RC3PO.Barcode.Core.BarcodeRotation.Clockwise90 = 90 -> RC3PO.Barcode.Core.BarcodeRotation
+RC3PO.Barcode.Core.BarcodeRotation.None = 0 -> RC3PO.Barcode.Core.BarcodeRotation
+RC3PO.Barcode.Core.BarcodeRotation.UpsideDown = 180 -> RC3PO.Barcode.Core.BarcodeRotation
+RC3PO.Barcode.Core.BarcodeSymbol
+RC3PO.Barcode.Core.BarcodeSymbol.BarcodeSymbol(RC3PO.Barcode.Core.BarcodeMatrix matrix, string? text, int quietZone, System.Collections.Generic.IReadOnlyList<RC3PO.Barcode.Core.TextSegment>? textSegments = null, double maxLogoSize = 0) -> void
+RC3PO.Barcode.Core.BarcodeSymbol.Matrix.get -> RC3PO.Barcode.Core.BarcodeMatrix
+RC3PO.Barcode.Core.BarcodeSymbol.MaxLogoSize.get -> double
+RC3PO.Barcode.Core.BarcodeSymbol.QuietZone.get -> int
+RC3PO.Barcode.Core.BarcodeSymbol.Text.get -> string?
+RC3PO.Barcode.Core.BarcodeSymbol.TextSegments.get -> System.Collections.Generic.IReadOnlyList<RC3PO.Barcode.Core.TextSegment>!
+RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.Aztec = 14 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.Codabar = 8 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.Code128 = 4 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.Code39 = 6 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.Code93 = 7 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.DataMatrix = 12 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.Ean13 = 0 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.Ean8 = 1 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.Gs1128 = 5 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.Interleaved2Of5 = 9 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.Itf14 = 10 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.Pdf417 = 13 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.QrCode = 11 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.UpcA = 2 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.BarcodeType.UpcE = 3 -> RC3PO.Barcode.Core.BarcodeType
+RC3PO.Barcode.Core.LayoutBar
+RC3PO.Barcode.Core.LayoutBar.Height.get -> double
+RC3PO.Barcode.Core.LayoutBar.LayoutBar() -> void
+RC3PO.Barcode.Core.LayoutBar.LayoutBar(double x, double y, double width, double height) -> void
+RC3PO.Barcode.Core.LayoutBar.Width.get -> double
+RC3PO.Barcode.Core.LayoutBar.X.get -> double
+RC3PO.Barcode.Core.LayoutBar.Y.get -> double
+RC3PO.Barcode.Core.LayoutText
+RC3PO.Barcode.Core.LayoutText.LayoutText() -> void
+RC3PO.Barcode.Core.LayoutText.LayoutText(string! text, double x, double y, RC3PO.Barcode.Core.BarcodeRotation rotation = RC3PO.Barcode.Core.BarcodeRotation.None) -> void
+RC3PO.Barcode.Core.LayoutText.Rotation.get -> RC3PO.Barcode.Core.BarcodeRotation
+RC3PO.Barcode.Core.LayoutText.Text.get -> string!
+RC3PO.Barcode.Core.LayoutText.X.get -> double
+RC3PO.Barcode.Core.LayoutText.Y.get -> double
+RC3PO.Barcode.Core.TextSegment
+RC3PO.Barcode.Core.TextSegment.End.get -> double
+RC3PO.Barcode.Core.TextSegment.Start.get -> double
+RC3PO.Barcode.Core.TextSegment.Text.get -> string!
+RC3PO.Barcode.Core.TextSegment.TextSegment() -> void
+RC3PO.Barcode.Core.TextSegment.TextSegment(string! text, double start, double end) -> void
+RC3PO.Barcode.Encoders.OneDimensional.CodabarEncoder
+RC3PO.Barcode.Encoders.OneDimensional.CodabarEncoder.CodabarEncoder(char start = 'A', char stop = 'B') -> void
+RC3PO.Barcode.Encoders.OneDimensional.CodabarEncoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.OneDimensional.Code128Encoder
+RC3PO.Barcode.Encoders.OneDimensional.Code128Encoder.Code128Encoder() -> void
+RC3PO.Barcode.Encoders.OneDimensional.Code128Encoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.OneDimensional.Code39Encoder
+RC3PO.Barcode.Encoders.OneDimensional.Code39Encoder.Code39Encoder(bool extended = false, bool checkDigit = false) -> void
+RC3PO.Barcode.Encoders.OneDimensional.Code39Encoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.OneDimensional.Code93Encoder
+RC3PO.Barcode.Encoders.OneDimensional.Code93Encoder.Code93Encoder() -> void
+RC3PO.Barcode.Encoders.OneDimensional.Code93Encoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.OneDimensional.Ean13Encoder
+RC3PO.Barcode.Encoders.OneDimensional.Ean13Encoder.Ean13Encoder() -> void
+RC3PO.Barcode.Encoders.OneDimensional.Ean13Encoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.OneDimensional.Ean8Encoder
+RC3PO.Barcode.Encoders.OneDimensional.Ean8Encoder.Ean8Encoder() -> void
+RC3PO.Barcode.Encoders.OneDimensional.Ean8Encoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.OneDimensional.Gs1128Encoder
+RC3PO.Barcode.Encoders.OneDimensional.Gs1128Encoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.OneDimensional.Gs1128Encoder.Gs1128Encoder() -> void
+RC3PO.Barcode.Encoders.OneDimensional.Interleaved2Of5Encoder
+RC3PO.Barcode.Encoders.OneDimensional.Interleaved2Of5Encoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.OneDimensional.Interleaved2Of5Encoder.Interleaved2Of5Encoder(bool checkDigit = false, int wideRatio = 3) -> void
+RC3PO.Barcode.Encoders.OneDimensional.Itf14Encoder
+RC3PO.Barcode.Encoders.OneDimensional.Itf14Encoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.OneDimensional.Itf14Encoder.Itf14Encoder() -> void
+RC3PO.Barcode.Encoders.OneDimensional.UpcAEncoder
+RC3PO.Barcode.Encoders.OneDimensional.UpcAEncoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.OneDimensional.UpcAEncoder.UpcAEncoder() -> void
+RC3PO.Barcode.Encoders.OneDimensional.UpcEEncoder
+RC3PO.Barcode.Encoders.OneDimensional.UpcEEncoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.OneDimensional.UpcEEncoder.UpcEEncoder() -> void
+RC3PO.Barcode.Encoders.TwoDimensional.AztecEncoder
+RC3PO.Barcode.Encoders.TwoDimensional.AztecEncoder.AztecEncoder(int errorCorrectionPercent = 23, RC3PO.Barcode.Encoders.TwoDimensional.AztecFormat format = RC3PO.Barcode.Encoders.TwoDimensional.AztecFormat.Auto, int layers = 0) -> void
+RC3PO.Barcode.Encoders.TwoDimensional.AztecEncoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.TwoDimensional.AztecEncoder.Encode(System.ReadOnlySpan<byte> data) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.TwoDimensional.AztecFormat
+RC3PO.Barcode.Encoders.TwoDimensional.AztecFormat.Auto = 0 -> RC3PO.Barcode.Encoders.TwoDimensional.AztecFormat
+RC3PO.Barcode.Encoders.TwoDimensional.AztecFormat.Compact = 1 -> RC3PO.Barcode.Encoders.TwoDimensional.AztecFormat
+RC3PO.Barcode.Encoders.TwoDimensional.AztecFormat.Full = 2 -> RC3PO.Barcode.Encoders.TwoDimensional.AztecFormat
+RC3PO.Barcode.Encoders.TwoDimensional.DataMatrixEncoder
+RC3PO.Barcode.Encoders.TwoDimensional.DataMatrixEncoder.DataMatrixEncoder(RC3PO.Barcode.Encoders.TwoDimensional.DataMatrixShape shape = RC3PO.Barcode.Encoders.TwoDimensional.DataMatrixShape.Square, bool gs1 = false) -> void
+RC3PO.Barcode.Encoders.TwoDimensional.DataMatrixEncoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.TwoDimensional.DataMatrixEncoder.Encode(System.ReadOnlySpan<byte> data) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.TwoDimensional.DataMatrixShape
+RC3PO.Barcode.Encoders.TwoDimensional.DataMatrixShape.Auto = 2 -> RC3PO.Barcode.Encoders.TwoDimensional.DataMatrixShape
+RC3PO.Barcode.Encoders.TwoDimensional.DataMatrixShape.Rectangle = 1 -> RC3PO.Barcode.Encoders.TwoDimensional.DataMatrixShape
+RC3PO.Barcode.Encoders.TwoDimensional.DataMatrixShape.Square = 0 -> RC3PO.Barcode.Encoders.TwoDimensional.DataMatrixShape
+RC3PO.Barcode.Encoders.TwoDimensional.Pdf417Encoder
+RC3PO.Barcode.Encoders.TwoDimensional.Pdf417Encoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.TwoDimensional.Pdf417Encoder.Encode(System.ReadOnlySpan<byte> data) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.TwoDimensional.Pdf417Encoder.Pdf417Encoder(int? errorCorrectionLevel = null, int? columns = null, int rowHeight = 3, bool compact = false) -> void
+RC3PO.Barcode.Encoders.TwoDimensional.QrCodeEncoder
+RC3PO.Barcode.Encoders.TwoDimensional.QrCodeEncoder.Encode(string! content) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.TwoDimensional.QrCodeEncoder.Encode(System.ReadOnlySpan<byte> data) -> RC3PO.Barcode.Core.BarcodeSymbol!
+RC3PO.Barcode.Encoders.TwoDimensional.QrCodeEncoder.QrCodeEncoder(RC3PO.Barcode.Encoders.TwoDimensional.QrErrorCorrectionLevel level = RC3PO.Barcode.Encoders.TwoDimensional.QrErrorCorrectionLevel.M, int minVersion = 1) -> void
+RC3PO.Barcode.Encoders.TwoDimensional.QrErrorCorrectionLevel
+RC3PO.Barcode.Encoders.TwoDimensional.QrErrorCorrectionLevel.H = 3 -> RC3PO.Barcode.Encoders.TwoDimensional.QrErrorCorrectionLevel
+RC3PO.Barcode.Encoders.TwoDimensional.QrErrorCorrectionLevel.L = 0 -> RC3PO.Barcode.Encoders.TwoDimensional.QrErrorCorrectionLevel
+RC3PO.Barcode.Encoders.TwoDimensional.QrErrorCorrectionLevel.M = 1 -> RC3PO.Barcode.Encoders.TwoDimensional.QrErrorCorrectionLevel
+RC3PO.Barcode.Encoders.TwoDimensional.QrErrorCorrectionLevel.Q = 2 -> RC3PO.Barcode.Encoders.TwoDimensional.QrErrorCorrectionLevel
+RC3PO.Barcode.Exceptions.InvalidBarcodeException
+RC3PO.Barcode.Exceptions.InvalidBarcodeException.InvalidBarcodeException(string! message) -> void
+RC3PO.Barcode.Payloads.BoletoPayload
+RC3PO.Barcode.Payloads.BoletoPayload.Amount.get -> decimal?
+RC3PO.Barcode.Payloads.BoletoPayload.BankCode.get -> string?
+RC3PO.Barcode.Payloads.BoletoPayload.Barcode.get -> string!
+RC3PO.Barcode.Payloads.BoletoPayload.DigitableLine.get -> string!
+RC3PO.Barcode.Payloads.BoletoPayload.DigitableLineDigits.get -> string!
+RC3PO.Barcode.Payloads.BoletoPayload.DueDate.get -> System.DateTime?
+RC3PO.Barcode.Payloads.BoletoPayload.IsCollection.get -> bool
+RC3PO.Barcode.Payloads.PixPayload
+RC3PO.Barcode.Payloads.PixPayload.Amount.get -> decimal?
+RC3PO.Barcode.Payloads.PixPayload.Description.get -> string?
+RC3PO.Barcode.Payloads.PixPayload.Key.get -> string?
+RC3PO.Barcode.Payloads.PixPayload.Location.get -> string?
+RC3PO.Barcode.Payloads.PixPayload.MerchantCity.get -> string!
+RC3PO.Barcode.Payloads.PixPayload.MerchantName.get -> string!
+RC3PO.Barcode.Payloads.PixPayload.SingleUse.get -> bool
+RC3PO.Barcode.Payloads.PixPayload.TxId.get -> string!
+RC3PO.Barcode.Payloads.VCardPayload
+RC3PO.Barcode.Payloads.VCardPayload.City.get -> string?
+RC3PO.Barcode.Payloads.VCardPayload.City.set -> void
+RC3PO.Barcode.Payloads.VCardPayload.Country.get -> string?
+RC3PO.Barcode.Payloads.VCardPayload.Country.set -> void
+RC3PO.Barcode.Payloads.VCardPayload.Email.get -> string?
+RC3PO.Barcode.Payloads.VCardPayload.Email.set -> void
+RC3PO.Barcode.Payloads.VCardPayload.FirstName.get -> string?
+RC3PO.Barcode.Payloads.VCardPayload.FirstName.set -> void
+RC3PO.Barcode.Payloads.VCardPayload.LastName.get -> string?
+RC3PO.Barcode.Payloads.VCardPayload.LastName.set -> void
+RC3PO.Barcode.Payloads.VCardPayload.Note.get -> string?
+RC3PO.Barcode.Payloads.VCardPayload.Note.set -> void
+RC3PO.Barcode.Payloads.VCardPayload.Organization.get -> string?
+RC3PO.Barcode.Payloads.VCardPayload.Organization.set -> void
+RC3PO.Barcode.Payloads.VCardPayload.Phone.get -> string?
+RC3PO.Barcode.Payloads.VCardPayload.Phone.set -> void
+RC3PO.Barcode.Payloads.VCardPayload.PostalCode.get -> string?
+RC3PO.Barcode.Payloads.VCardPayload.PostalCode.set -> void
+RC3PO.Barcode.Payloads.VCardPayload.Region.get -> string?
+RC3PO.Barcode.Payloads.VCardPayload.Region.set -> void
+RC3PO.Barcode.Payloads.VCardPayload.Street.get -> string?
+RC3PO.Barcode.Payloads.VCardPayload.Street.set -> void
+RC3PO.Barcode.Payloads.VCardPayload.Title.get -> string?
+RC3PO.Barcode.Payloads.VCardPayload.Title.set -> void
+RC3PO.Barcode.Payloads.VCardPayload.Url.get -> string?
+RC3PO.Barcode.Payloads.VCardPayload.Url.set -> void
+RC3PO.Barcode.Payloads.VCardPayload.VCardPayload() -> void
+RC3PO.Barcode.Payloads.WifiAuthentication
+RC3PO.Barcode.Payloads.WifiAuthentication.NoPassword = 2 -> RC3PO.Barcode.Payloads.WifiAuthentication
+RC3PO.Barcode.Payloads.WifiAuthentication.Wep = 1 -> RC3PO.Barcode.Payloads.WifiAuthentication
+RC3PO.Barcode.Payloads.WifiAuthentication.Wpa = 0 -> RC3PO.Barcode.Payloads.WifiAuthentication
+RC3PO.Barcode.Payloads.WifiPayload
+RC3PO.Barcode.Payloads.WifiPayload.Authentication.get -> RC3PO.Barcode.Payloads.WifiAuthentication
+RC3PO.Barcode.Payloads.WifiPayload.Hidden.get -> bool
+RC3PO.Barcode.Payloads.WifiPayload.Password.get -> string?
+RC3PO.Barcode.Payloads.WifiPayload.Ssid.get -> string!
+RC3PO.Barcode.Payloads.WifiPayload.WifiPayload(string! ssid, string? password, RC3PO.Barcode.Payloads.WifiAuthentication authentication = RC3PO.Barcode.Payloads.WifiAuthentication.Wpa, bool hidden = false) -> void
+RC3PO.Barcode.Renderers.AsciiRenderer
+RC3PO.Barcode.Renderers.AsciiRenderer.AsciiRenderer() -> void
+RC3PO.Barcode.Renderers.AsciiRenderer.Render(RC3PO.Barcode.Core.BarcodeSymbol! symbol, RC3PO.Barcode.Core.BarcodeOptions! options) -> string!
+RC3PO.Barcode.Renderers.BmpRenderer
+RC3PO.Barcode.Renderers.BmpRenderer.BmpRenderer() -> void
+RC3PO.Barcode.Renderers.BmpRenderer.Render(RC3PO.Barcode.Core.BarcodeSymbol! symbol, RC3PO.Barcode.Core.BarcodeOptions! options) -> byte[]!
+RC3PO.Barcode.Renderers.EpsRenderer
+RC3PO.Barcode.Renderers.EpsRenderer.EpsRenderer() -> void
+RC3PO.Barcode.Renderers.EpsRenderer.Render(RC3PO.Barcode.Core.BarcodeSymbol! symbol, RC3PO.Barcode.Core.BarcodeOptions! options) -> string!
+RC3PO.Barcode.Renderers.PdfRenderer
+RC3PO.Barcode.Renderers.PdfRenderer.PdfRenderer() -> void
+RC3PO.Barcode.Renderers.PdfRenderer.Render(RC3PO.Barcode.Core.BarcodeSymbol! symbol, RC3PO.Barcode.Core.BarcodeOptions! options) -> byte[]!
+RC3PO.Barcode.Renderers.PngByteRenderer
+RC3PO.Barcode.Renderers.PngByteRenderer.PngByteRenderer() -> void
+RC3PO.Barcode.Renderers.PngByteRenderer.Render(RC3PO.Barcode.Core.BarcodeSymbol! symbol, RC3PO.Barcode.Core.BarcodeOptions! options) -> byte[]!
+RC3PO.Barcode.Renderers.SvgRenderer
+RC3PO.Barcode.Renderers.SvgRenderer.Render(RC3PO.Barcode.Core.BarcodeSymbol! symbol, RC3PO.Barcode.Core.BarcodeOptions! options) -> string!
+RC3PO.Barcode.Renderers.SvgRenderer.SvgRenderer() -> void
+RC3PO.Barcode.Renderers.ZplRenderer
+RC3PO.Barcode.Renderers.ZplRenderer.Render(RC3PO.Barcode.Core.BarcodeSymbol! symbol, RC3PO.Barcode.Core.BarcodeOptions! options) -> string!
+RC3PO.Barcode.Renderers.ZplRenderer.ZplRenderer(bool setLabelSize = true) -> void
+RC3PO.Barcode.Validation.ChecksumCalculator
+static RC3PO.Barcode.Core.BarcodeBuilder.Create(string! content, RC3PO.Barcode.Abstractions.IBarcodeEncoder! encoder) -> RC3PO.Barcode.Core.BarcodeBuilder!
+static RC3PO.Barcode.Core.BarcodeBuilder.Create(string! content, RC3PO.Barcode.Core.BarcodeType type) -> RC3PO.Barcode.Core.BarcodeBuilder!
+static RC3PO.Barcode.Core.BarcodeBuilder.Create(System.ReadOnlySpan<byte> data, RC3PO.Barcode.Abstractions.IBinaryBarcodeEncoder! encoder) -> RC3PO.Barcode.Core.BarcodeBuilder!
+static RC3PO.Barcode.Core.BarcodeBuilder.Create(System.ReadOnlySpan<byte> data, RC3PO.Barcode.Core.BarcodeType type) -> RC3PO.Barcode.Core.BarcodeBuilder!
+static RC3PO.Barcode.Core.BarcodeColor.Black.get -> RC3PO.Barcode.Core.BarcodeColor
+static RC3PO.Barcode.Core.BarcodeColor.Transparent.get -> RC3PO.Barcode.Core.BarcodeColor
+static RC3PO.Barcode.Core.BarcodeColor.White.get -> RC3PO.Barcode.Core.BarcodeColor
+static RC3PO.Barcode.Core.BarcodeLayout.Compute(RC3PO.Barcode.Core.BarcodeSymbol! symbol, RC3PO.Barcode.Core.BarcodeOptions! options) -> RC3PO.Barcode.Core.BarcodeLayout!
+static RC3PO.Barcode.Payloads.BoletoPayload.FromBarcode(string! barcode) -> RC3PO.Barcode.Payloads.BoletoPayload!
+static RC3PO.Barcode.Payloads.BoletoPayload.FromDigitableLine(string! digitableLine) -> RC3PO.Barcode.Payloads.BoletoPayload!
+static RC3PO.Barcode.Payloads.BoletoPayload.GetDueDate(int factor, System.DateTime referenceDate) -> System.DateTime?
+static RC3PO.Barcode.Payloads.BoletoPayload.GetDueDateFactor(System.DateTime dueDate) -> int
+static RC3PO.Barcode.Payloads.PixPayload.Dynamic(string! location, string! merchantName, string! merchantCity, decimal? amount = null, bool singleUse = false) -> RC3PO.Barcode.Payloads.PixPayload!
+static RC3PO.Barcode.Payloads.PixPayload.Parse(string! payload) -> RC3PO.Barcode.Payloads.PixPayload!
+static RC3PO.Barcode.Payloads.PixPayload.Static(string! key, string! merchantName, string! merchantCity, decimal? amount = null, string? txId = null, string? description = null, bool singleUse = false) -> RC3PO.Barcode.Payloads.PixPayload!
+static RC3PO.Barcode.Payloads.PixPayload.TryParse(string? payload, out RC3PO.Barcode.Payloads.PixPayload? result) -> bool
+static RC3PO.Barcode.Validation.ChecksumCalculator.Crc16Ccitt(System.ReadOnlySpan<byte> data) -> ushort
+static RC3PO.Barcode.Validation.ChecksumCalculator.Gs1CheckDigit(System.ReadOnlySpan<char> digits) -> int
+static RC3PO.Barcode.Validation.ChecksumCalculator.Mod103(System.ReadOnlySpan<int> values) -> int
+static RC3PO.Barcode.Validation.ChecksumCalculator.Mod10Febraban(System.ReadOnlySpan<char> digits) -> int
+static RC3PO.Barcode.Validation.ChecksumCalculator.Mod11Febraban(System.ReadOnlySpan<char> digits) -> int
+static RC3PO.Barcode.Validation.ChecksumCalculator.Mod11Remainder(System.ReadOnlySpan<char> digits, int maxWeight = 9) -> int

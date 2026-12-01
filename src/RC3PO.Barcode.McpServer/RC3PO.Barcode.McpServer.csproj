@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- let the tool run on machines that only have a newer runtime -->
+    <RollForward>Major</RollForward>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>rc3po-barcode-mcp</ToolCommandName>
+    <!-- lets nuget.org list the package as an MCP server (the "MCP Server" tab and the generated client config) -->
+    <PackageType>McpServer</PackageType>
+    <Description>MCP server (stdio) to generate and validate barcodes with RC3PO.Barcode.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RC3PO.Barcode\RC3PO.Barcode.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+    <PackageReference Include="ModelContextProtocol" Version="2.4.0" />
+  </ItemGroup>
+
+  <!-- .mcp/server.json carries a $version$ token; it is stamped with the real package version when packing, because
+       nuget.org builds the client's `dnx` command from the version written in this file. -->
+  <Target Name="StampServerJson" BeforeTargets="_GetPackageFiles;GenerateNuspec">
+    <PropertyGroup>
+      <ServerJsonStamped>$(IntermediateOutputPath)server.json</ServerJsonStamped>
+      <ServerJsonText>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/.mcp/server.json').Replace('$version$', '$(PackageVersion)'))</ServerJsonText>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(ServerJsonStamped)" Lines="$(ServerJsonText)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <None Include="$(ServerJsonStamped)" Pack="true" PackagePath="/.mcp/" />
+    </ItemGroup>
+  </Target>
+
+</Project>
