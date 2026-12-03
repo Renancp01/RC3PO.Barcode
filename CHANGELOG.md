@@ -2,9 +2,18 @@
 
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
-Until 1.0 the public API may change between minor versions; every such change is listed under **Changed**.
+Since 1.0 the public API only breaks in a major version; every such change is listed under **Changed**.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-03
+
+First stable release. The code is the same as 0.1.2.
+
+### Changed
+
+- The public API is stable. From now on a change that breaks it raises the major version, a compatible feature raises
+  the minor version and a fix raises the patch version.
 
 ## [0.1.2] - 2026-12-01
 
@@ -56,7 +65,8 @@ First release.
 - **Runtime support:** `netstandard2.0` and `net8.0` builds, tested on .NET 8, 9, 10, 11 and .NET Framework 4.7.2. The
   core and SkiaSharp packages are trimming and Native AOT compatible (`IsAotCompatible`).
 
-[Unreleased]: https://github.com/Renancp01/RC3PO.Barcode/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/Renancp01/RC3PO.Barcode/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Renancp01/RC3PO.Barcode/compare/v0.1.2...v1.0.0
 [0.1.2]: https://github.com/Renancp01/RC3PO.Barcode/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Renancp01/RC3PO.Barcode/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Renancp01/RC3PO.Barcode/releases/tag/v0.1.0

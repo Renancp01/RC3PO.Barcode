@@ -33,9 +33,9 @@ Some checks fail the build on purpose (public API list, golden files, README sni
 
 ## Versions
 
-The project follows [Semantic Versioning](https://semver.org/). Until 1.0, a change that breaks the public API raises
-the minor version and a compatible feature or fix raises the patch version. Say in the pull request which one your
-change is; the maintainer picks the version when releasing.
+The project follows [Semantic Versioning](https://semver.org/): a change that breaks the public API raises the major
+version, a compatible feature raises the minor version and a fix raises the patch version. Say in the pull request
+which one your change is; the maintainer picks the version when releasing.
 
 ## Releasing (maintainers)
 
