@@ -306,7 +306,7 @@ project) use the same format:
 
 With the global tool, use `"command": "rc3po-barcode-mcp"` and drop `args`. Some desktop apps do not see your shell's
 `PATH`; if the server does not start, put the full path to `dnx` or `rc3po-barcode-mcp` in `command`. To pin a version,
-write `RC3PO.Barcode.McpServer@0.1.0` in `args`. The package is also listed as an MCP server on nuget.org, whose "MCP
+write `RC3PO.Barcode.McpServer@1.0.0` in `args`. The package is also listed as an MCP server on nuget.org, whose "MCP
 Server" tab generates the VS Code configuration.
 
 ### Try it
